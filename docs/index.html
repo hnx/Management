@@ -1,188 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Entity_1</title>
-<meta name="claude:search" content="A plain page with one middle-blue folder named Entity_1. An i button on the folder opens a small info popup, and opening the folder shows a separate Entity1 page.">
-<style>
-:root{--bg:#fbfbfc;--card:#fff;--ink:#222a36;--mute:#737d8c;--line:#dde1e8;--blue:#5b8fd0;--deep:#3f6da6;--link:#3f6da6}
-@media (prefers-color-scheme:dark){:root{--bg:#111419;--card:#171b22;--ink:#dfe4ec;--mute:#8e99aa;--line:#2a313c;--link:#7fabdf}}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:300 13px/1.5 "Helvetica Neue",Roboto,system-ui,sans-serif;letter-spacing:.015em}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-a{color:var(--link);text-decoration:none}
-a:focus-visible,button:focus-visible,#address:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
-#home{min-height:100vh;display:grid;place-items:center}
-.wrap{position:relative;width:128px}
-.folder{display:block;position:relative;color:#fff;transition:transform .15s}
-.folder:hover{transform:translateY(-2px)}
-.folder::before{content:"";position:absolute;top:-7px;left:0;width:38%;height:8px;border-radius:2px 2px 0 0;background:var(--deep)}
-.face{position:absolute;inset:0;border-radius:0 2px 2px 2px;background:var(--blue);border-top:1px solid #ffffff59}
-.name{position:absolute;left:8px;right:6px;bottom:6px;font-weight:400;font-size:11px;line-height:1.3}
-#home .folder{height:88px}
-#info{position:absolute;top:7px;right:7px;width:19px;height:19px;padding:0;border-radius:50%;border:1px solid #ffffffb3;background:none;color:#fff;font:italic 300 11px Georgia,serif;cursor:pointer}
-#pop{position:absolute;top:calc(100% + 6px);right:-44px;width:200px;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:2px;box-shadow:0 4px 14px #0000001a;padding:9px 11px;font-size:11.5px}
-#pop p{margin:0;padding-right:14px;overflow-wrap:anywhere}
-#close{position:absolute;top:3px;right:4px;border:0;background:none;color:var(--mute);font:300 14px/1 sans-serif;cursor:pointer}
-#entity{max-width:680px;margin:0 auto;padding:18px 16px 40px}
-#crumbs{font-size:11px;color:var(--mute);line-height:1.9}
-#entity h1{margin:10px 0 16px;padding-bottom:7px;border-bottom:1px solid var(--blue);font-size:16px;font-weight:300;letter-spacing:.04em}
-#addrbox{display:flex;gap:10px;align-items:flex-start;margin:0 0 22px;border:1px solid var(--line);background:var(--card);border-radius:2px;padding:7px 9px}
-#address{flex:1;min-width:0;max-height:4.5em;overflow-y:auto;font-size:10.5px;font-weight:300;line-height:1.5;color:var(--mute);overflow-wrap:anywhere}
-#copy{border:1px solid var(--line);background:none;color:var(--ink);border-radius:2px;padding:1px 9px;font:inherit;font-size:11px;cursor:pointer}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:20px 12px}
-#grid .folder{height:62px;margin-top:7px}
-#grid .name{font-size:10.5px}
-.cell{position:relative;min-width:0}
-.cell .folder{margin-top:7px}
-.cell button{position:absolute;top:12px;right:5px;width:19px;height:19px;padding:0;border-radius:50%;border:1px solid #ffffffb3;background:none;color:#fff;font:italic 300 11px Georgia,serif;cursor:pointer}
-#blank{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#0004}
-#blank>div{position:relative;width:min(280px,86vw);height:170px;background:var(--card);border:1px solid var(--line);border-radius:2px}
-#shut{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--mute);font:300 18px/1 sans-serif;cursor:pointer}
-#head{display:flex;align-items:center;gap:10px;margin:10px 0 16px;border-bottom:1px solid var(--blue);padding-bottom:7px}
-#entity #head h1{flex:1;margin:0;padding:0;border:0}
-#find{border:1px solid var(--line);background:none;color:var(--ink);border-radius:2px;padding:1px 9px;font:inherit;font-size:11px;cursor:pointer}
-#q{width:100%;margin:0 0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;padding:6px 9px;font:inherit}
-#none{color:var(--mute)}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
 </head>
 <body>
-<main id="home">
-  <div class="wrap">
-    <a class="folder" href="#Entity1" aria-label="Open Entity_1"><span class="face"></span><span class="name">Entity_1</span></a>
-    <button id="info" type="button" aria-label="About Entity_1" aria-expanded="false" aria-controls="pop">i</button>
-    <div id="pop" role="dialog" aria-label="Entity_1 details" hidden>
-      <button id="close" type="button" aria-label="Close">×</button>
-      <p>Entity 1 refers to <a href="https://hnx.github.io/ZuskyTo" target="_blank" rel="noopener">hnx.github.io/ZuskyTo</a></p>
-    </div>
-  </div>
-</main>
-<main id="entity" hidden>
-  <nav id="crumbs" aria-label="Path"></nav>
-  <div id="head"><h1 id="title"></h1><button id="find" type="button" aria-expanded="false" aria-controls="q">Search</button></div>
-  <input id="q" type="search" placeholder="Find a folder on this page" aria-label="Find a folder on this page" hidden>
-  <div id="addrbox"><code id="address" tabindex="0" aria-label="Folder address"></code><button id="copy" type="button">Copy</button></div>
-  <div id="grid"></div>
-  <p id="none" hidden>No matching folder.</p>
-</main>
-<div id="blank" hidden><div role="dialog" aria-modal="true" aria-label="Information"><button id="shut" type="button" aria-label="Close">×</button></div></div>
-<script>
-const $=id=>document.getElementById(id);
-function show(open){$('pop').hidden=!open;$('info').setAttribute('aria-expanded',open)}
-const CATS=['Unclassified','Academic Activities','Economic Activities','Objectives & Occurrences','Investigative Activities','Connections','Workspaces','Study Activities','Financial Activities','Personal','Profiles','Possessions','Projects'];
-const SUBS=['Academic Events','Academic Subjects','Academic Institutions','Content Creation Projects','Company Projects','3D Art','2D Art','Literary Works','Illustrative Narratives','Video Games','Physical Constructions'];
-// Academic Events tree: 'Name' is an event (has Versions); ['Name',[...]] is a grouping folder
-const R=(n,a)=>[n,a.map((x,i)=>(i+1)+'. '+x)];
-const inSci=(sub,code)=>R(sub,['National Standard Examination in '+sub+' ('+code+')','Indian National '+sub+' Olympiad','Orientation-cum-Selection Camp','International '+sub+' Olympiad']);
-const TREE=[
-['International Olympiads',['International Mathematical Olympiad (IMO)','International Physics Olympiad (IPhO)','International Chemistry Olympiad (IChO)','International Biology Olympiad (IBO)','International Olympiad in Informatics (IOI)','International Astronomy Olympiad (IAO)','International Olympiad on Astronomy and Astrophysics (IOAA)','International Junior Science Olympiad (IJSO)','International Earth Science Olympiad (IESO)','International Olympiad in Artificial Intelligence (IOAI)','International Philosophy Olympiad (IPO)','International Geography Olympiad (iGeo)','International Linguistics Olympiad (IOL)','International Economics Olympiad (IEO)','International Nuclear Science Olympiad (INSO)','International History Olympiad (IHO)','International Young Physicists’ Tournament (IYPT)','International Brain Bee (IBB)']],
-['National Olympiad Routes',[
- ['India',[
-  R('Mathematics',['Indian Olympiad Qualifier in Mathematics (IOQM)','Regional Mathematical Olympiad (RMO)','Indian National Mathematical Olympiad (INMO)','International Mathematical Olympiad Training Camp (IMOTC)','International Mathematical Olympiad']),
-  inSci('Physics','NSEP'),inSci('Chemistry','NSEC'),inSci('Biology','NSEB'),
-  R('Informatics',['Zonal Informatics Olympiad or Zonal Computing Olympiad','Indian National Olympiad in Informatics (INOI)','International Olympiad in Informatics Training Camp (IOITC)','International Olympiad in Informatics'])]],
- ['United States',[
-  R('Mathematics',['American Mathematics Competitions (AMC 10 and AMC 12)','American Invitational Mathematics Examination (AIME)','United States of America Mathematical Olympiad and Junior Mathematical Olympiad','Mathematical Olympiad Program','International Mathematical Olympiad']),
-  R('Physics',['F=ma Examination','United States of America Physics Olympiad (USAPhO)','United States Physics Team Training Camp','International Physics Olympiad']),
-  R('Chemistry',['Local Chemistry Olympiad Examination','United States National Chemistry Olympiad Examination','Study Camp','International Chemistry Olympiad']),
-  R('Biology',['USA Biology Olympiad Open Examination','USA Biology Olympiad Semifinal Examination','USA Biology Olympiad National Finals','International Biology Olympiad']),
-  R('Informatics',['United States of America Computing Olympiad Contests','United States of America Computing Olympiad Training Camp','International Olympiad in Informatics'])]],
- ['United Kingdom',[
-  R('Mathematics',['UK Senior Mathematical Challenge','British Mathematical Olympiad Round 1','British Mathematical Olympiad Round 2','Team Selection','International Mathematical Olympiad']),
-  R('Physics',['British Physics Olympiad Round 1','British Physics Olympiad Round 2','Training and Selection Camp','International Physics Olympiad']),
-  R('Chemistry',['UK Chemistry Olympiad Round 1']),
-  R('Informatics',['British Informatics Olympiad Round 1','British Informatics Olympiad Final','International Olympiad in Informatics'])]],
- ['China',[
-  R('Mathematics',['National High School Mathematics League','Chinese Mathematical Olympiad (CMO)','National Training Team','China Team Selection Test','International Mathematical Olympiad']),
-  R('Informatics',['Certified Software Professional Examinations (CSP-J and CSP-S)','National Olympiad in Informatics in Provinces (NOIP)','Provincial Team Selection','National Olympiad in Informatics (NOI)','China Team Selection','International Olympiad in Informatics']),
-  R('Physics',['Chinese Physics Olympiad Preliminary Round','Chinese Physics Olympiad Semi-final Round','Chinese Physics Olympiad National Final (CPhO)','National Training Team','International Physics Olympiad']),
-  R('Chemistry',['Chinese Chemistry Olympiad Preliminary Round','Chinese Chemistry Olympiad National Final and Winter Camp (CChO)','National Training Team','International Chemistry Olympiad']),
-  R('Biology',['Provincial Biology Olympiad','China National Biology Olympiad (CNBO)','National Training Team','International Biology Olympiad']),
-  R('Astronomy',['China National Astronomy Olympiad Preliminary Round','China National Astronomy Olympiad Final Round','National Training Camp','International Astronomy and Astrophysics Olympiads']),
-  R('Earth Science',['National High School Earth Science Olympiad','National Team Selection','International Earth Science Olympiad'])]],
- ['Australia',[
-  R('Mathematics',['Australian Mathematical Olympiad','Asian Pacific Mathematics Olympiad','Selection School','International Mathematical Olympiad']),
-  R('Sciences',['Australian Science Olympiad Examination','Summer School','National Team Selection','International Science Olympiads'])]]]],
-'William Lowell Putnam Mathematical Competition',
-'Simon Marais Mathematics Competition',
-['Entrance Examinations',[
- ['India',['Joint Entrance Examination (Main)','Joint Entrance Examination (Advanced)','National Eligibility cum Entrance Test (Undergraduate)','Common University Entrance Test (Undergraduate)','Common University Entrance Test (Postgraduate)','Graduate Aptitude Test in Engineering','Common Admission Test','Common Law Admission Test','National Defence Academy and Naval Academy Examination','Birla Institute of Technology and Science Admission Test','IISER Aptitude Test','National Entrance Screening Test','Indian Statistical Institute Admission Test','Chennai Mathematical Institute Entrance Examination','Undergraduate Common Entrance Examination for Design','National Aptitude Test in Architecture']],
- ['United States',['Scholastic Assessment Test (SAT)','American College Testing (ACT)','Graduate Record Examinations (GRE)','Graduate Management Admission Test (GMAT)','Law School Admission Test (LSAT)','Medical College Admission Test (MCAT)','Dental Admission Test (DAT)']],
- ['United Kingdom',['Engineering and Science Admissions Test (ESAT)','Test of Mathematics for University Admission (TMUA)','Test of Academic Reasoning for Admissions (TARA)','National Admissions Test for Law (LNAT)','University Clinical Aptitude Test (UCAT)','Sixth Term Examination Paper (STEP)']],
- ['China',['National College Entrance Examination (Gaokao)']],
- ['Japan',['Common Test for University Admissions']],
- ['South Korea',['College Scholastic Ability Test']],
- ['Brazil',['National High School Examination (ENEM)']],
- ['Turkey',['Higher Education Institutions Examination (YKS)']],
- ['Russia',['Unified State Examination']],
- ['Iran',['National University Entrance Examination (Konkur)']]]]];
-TREE.push(['University Competitions',[
- ['For School Students',['Stanford Math Tournament (SMT)','Harvard-MIT Mathematics Tournament (HMMT)','Princeton University Mathematics Competition (PUMaC)','Berkeley Math Tournament (BMT)','Caltech Harvey Mudd Math Competition (CHMMC)','Carnegie Mellon Informatics and Mathematics Competition (CMIMC)','Duke Math Meet (DMM)','Math Majors of America Tournament for High Schools (MMATHS)']],
- ['For University Students',['International Mathematics Competition for University Students (IMC)','International Collegiate Programming Contest (ICPC)','Vojtěch Jarník International Mathematical Competition','University Physics Competition','International Genetically Engineered Machine Competition (iGEM)']]]]);
-const staged=(sub,first)=>R(sub,[...first,'International '+sub+' Olympiad']);
-TREE[1][1].push(
- ['Taiwan',['Mathematics','Physics','Chemistry','Biology','Informatics','Earth Science'].map(x=>staged(x,['Preliminary Selection','Semi-final Selection','Training Camp','Final Selection']))],
- ['Russia',['Mathematics','Physics','Chemistry','Biology','Informatics','Astronomy','Geography'].map(x=>staged(x,['All-Russian Olympiad School Stage','All-Russian Olympiad Municipal Stage','All-Russian Olympiad Regional Stage','All-Russian Olympiad Final Stage','National Team Training Camps']))],
- ['North Korea',[['Mathematics',['International Mathematical Olympiad']]]],
- ['South Korea',[R('Mathematics',['Korean Mathematical Olympiad Stage I','Korean Mathematical Olympiad Stage II','Korean Mathematical Olympiad Finals (FKMO)','National Team Selection','International Mathematical Olympiad'])]],
- ['Japan',[R('Mathematics',['Japan Mathematical Olympiad Preliminary','Japan Mathematical Olympiad Final','Selection Camp','International Mathematical Olympiad'])]],
- ['Vietnam',[R('Mathematics',['Provincial Selection','Vietnam Mathematical Olympiad (VMO)','Team Selection Test','International Mathematical Olympiad'])]],
- ['Iran',[R('Mathematics',['First Round','Second Round','Third Round and Training Camp','Team Selection Test','International Mathematical Olympiad'])]],
- ['Romania',[R('Mathematics',['County Olympiad','National Mathematical Olympiad','Team Selection Tests','International Mathematical Olympiad'])]],
- ['Singapore',[R('Mathematics',['Singapore Mathematical Olympiad','National Team Training','Team Selection','International Mathematical Olympiad'])]]);
-const node=t=>t.slice(1).split('.').reduce((a,i)=>a[1][i],['',TREE]);
-// Tokens: xN.N=Academic Events tree, sN=sub-folder, v=Versions, k=1-1000, hN=block of 100, nN=version, m=Management, cN=category
-function label(t){const n=+t.slice(1);
-  if(t[0]==='x'){const d=node(t);return Array.isArray(d)?d[0]:d}
-  if(t==='v')return 'Versions';if(t==='k')return 'Versions 1-1000';if(t==='m')return 'Management';
-  if(t[0]==='h')return 'Versions '+(n*100-99)+'-'+n*100;
-  if(t[0]==='n')return 'Version '+n;return (t[0]==='s'?SUBS:CATS)[n]}
-const range=(n,f)=>Array.from({length:n},(_,i)=>f(i));
-function children(path){const t=path[path.length-1];
-  if(t&&t[0]==='x'){const d=node(t);return Array.isArray(d)?d[1].map((_,i)=>t+'.'+i):['v']}
-  if(!t||t[0]==='c'||t[0]==='s')return ['v'];
-  if(t==='v')return ['k'];
-  if(t==='k')return ['h1'];
-  if(t[0]==='h')return ['n1'];
-  if(t[0]==='n'&&+t.slice(1)>1)return [];
-  if(t==='m')return ['v'];
-  if(path.some(x=>x[0]==='s'))return path.includes('s0')&&!path.some(x=>x[0]==='x')?TREE.map((_,i)=>'x'+i):[];
-  if(path.includes('c1'))return ['s0','s1','s2'];
-  if(path.includes('c12'))return range(8,i=>'s'+(i+3));
-  if(path.some(x=>x[0]==='c'))return [];
-  return path.includes('m')?range(CATS.length,i=>'c'+i):['m']}
-const slug=t=>label(t).replaceAll(' ','_');
-const addr=p=>'#'+['Entity1',...p.map(slug)].join('/');
-function parse(){const [root,...rest]=decodeURIComponent(location.hash.slice(1)).split('/');
-  if(root!=='Entity1')return null;
-  const path=[];for(const s of rest){const t=children(path).find(c=>slug(c)===s);if(!t)break;path.push(t)}return path}
-let opener;
-function filter(){const v=$('q').value.trim().toLowerCase();let n=0;const c=$('grid').querySelectorAll('.cell');
-  c.forEach(e=>{e.hidden=!e.textContent.toLowerCase().includes(v);if(!e.hidden)n++});$('none').hidden=!c.length||n>0}
-function search(open){$('q').hidden=!open;$('q').value='';$('find').setAttribute('aria-expanded',open);filter()}
-function shut(){$('blank').hidden=true;$('entity').inert=false}
-function route(){shut();const path=parse(),open=path!==null;$('entity').hidden=!open;$('home').hidden=open;show(false);
-  if(!open)return;
-  const link=(i,text)=>{const a=document.createElement('a');a.href=addr(path.slice(0,i));a.textContent=text;return a};
-  const crumbs=[Object.assign(link(0,'Home'),{href:'#home'}),link(0,'Entity_1'),...path.map((t,i)=>link(i+1,label(t)))];
-  $('crumbs').replaceChildren(...crumbs.flatMap((a,i)=>i?[' / ',a]:[a]));
-  $('title').textContent=path.length?label(path[path.length-1]):'Entity_1';
-  $('address').textContent=addr(path);$('address').scrollTop=0;$('copy').textContent='Copy';
-  const kids=children(path).map(t=>{const a=document.createElement('a');a.className='folder';a.href=addr([...path,t]);
-    a.innerHTML='<span class="face"></span><span class="name"></span>';a.lastChild.textContent=label(t);const cell=document.createElement('div');cell.className='cell';const b=document.createElement('button');b.type='button';b.textContent='i';b.setAttribute('aria-label','About '+label(t));
-    b.onclick=()=>{opener=b;$('blank').hidden=false;$('entity').inert=true;$('shut').focus()};cell.append(a,b);return cell});
-  if(kids.length)$('grid').replaceChildren(...kids);else $('grid').textContent='This folder is empty.';
-  search(false);$('find').hidden=!kids.length;scrollTo(0,0)}
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('address').textContent);$('copy').textContent='Copied'}
-  catch{getSelection().selectAllChildren($('address'));$('copy').textContent='Selected, copy manually'}};
-$('find').onclick=()=>{search($('q').hidden);if(!$('q').hidden)$('q').focus()};
-$('q').oninput=filter;
-$('shut').onclick=()=>{shut();opener.focus()};
-$('info').onclick=()=>show(true);
-$('close').onclick=()=>{show(false);$('info').focus()};
-addEventListener('hashchange',route);route();
-</script>
+  <iframe src="https://management.denkqowa.workers.dev/" allowfullscreen></iframe>
 </body>
 </html>
